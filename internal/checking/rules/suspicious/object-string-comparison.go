@@ -26,7 +26,7 @@ var ObjectStringComparisonRule = &define.Rule{
 	Scope:           rule.CompositeConfiguration,
 	Explanation: "Report == and != between a known object and a string literal. " +
 		"GitHub converts the object to NaN, so == is always false and != is always true. " +
-		"Comparisons with an empty string or a string that converts to zero are accepted when the object can be null.",
+		"An empty string or a string that converts to zero is reported only for github.event, because other objects can be null and null converts to zero.",
 	Help: "Compare a property of the object. Read github.event_name for the name of the event.",
 	Examples: []rule.Example{rule.WorkflowExample("",
 		"    if: github.event == 'push'\n",
